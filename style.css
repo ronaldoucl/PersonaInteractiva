@@ -1,0 +1,138 @@
+:root{
+  --bg: #0f172a;
+  --bg-soft:#111827;
+  --fg: #e5e7eb;
+  --muted:#94a3b8;
+  --skin:#f7d0b4;
+  --skin-dark:#e7b89a;
+  --hair:#0f172a;
+  --shirt:#3b82f6;
+  --accent:#22d3ee;
+  --shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+.light{
+  --bg:#f8fafc;
+  --bg-soft:#ffffff;
+  --fg:#0f172a;
+  --muted:#475569;
+  --hair:#111827;
+  --shirt:#2563eb;
+  --shadow: 0 8px 24px rgba(2,6,23,.15);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  background:linear-gradient(180deg, var(--bg) 0%, var(--bg) 60%, var(--bg-soft) 100%);
+  color:var(--fg);
+}
+
+.app{
+  max-width: 920px; margin: 0 auto; padding: 24px;
+  display:flex; flex-direction:column; gap:20px;
+}
+
+.header, .footer{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+h1{margin:0; font-weight:700; letter-spacing:.3px}
+
+.avatar-card{
+  background: var(--bg-soft);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display:grid;
+  grid-template-columns: 1fr;
+  place-items:center;
+  gap: 16px;
+}
+
+.avatar{
+  width: min(380px, 90vw);
+  height: auto;
+  display:block;
+  /* “Respiración” sutil */
+  animation: breathe 4s ease-in-out infinite;
+  transform-origin: 50% 70%;
+}
+
+@keyframes breathe {
+  0%,100%{ transform: translateY(0) scale(1) }
+  50%{ transform: translateY(-2px) scale(1.005) }
+}
+
+.speech{
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  max-width: 520px;
+  text-align:center;
+  font-size: 15px;
+}
+
+.controls{
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+}
+
+.btn{
+  background: var(--bg);
+  color: var(--fg);
+  border:1px solid rgba(255,255,255,.12);
+  padding:10px 14px; border-radius:12px; cursor:pointer;
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover{ transform: translateY(-1px); border-color: var(--accent) }
+.btn:active{ transform: translateY(0) scale(.98) }
+
+.skin{ fill: var(--skin) }
+.skin.darker{ fill: var(--skin-dark) }
+.hair{ fill: var(--hair) }
+.shirt{ fill: var(--shirt) }
+.eye-white{ fill: #fff }
+.pupil{ fill: #111827 }
+.eyelid{ fill: transparent; pointer-events:none }
+.brow{ fill: var(--hair) }
+
+.mouth{ fill: none; stroke: #111827; stroke-width: 4; stroke-linecap: round }
+
+.mouth.neutral{ d: path("M85,125 Q110,140 135,125") }
+.mouth.happy  { d: path("M85,125 Q110,155 135,125") }
+.mouth.sad    { d: path("M85,135 Q110,120 135,135") }
+.mouth.o      { d: path("M107,130 q3,8 6,0 q-3,-8 -6,0 Z") } /* truco visual para 'O' */
+
+/* Estados de cejas */
+.thinking #brow-left { transform: translateY(-3px) rotate(-6deg); transform-origin: 85px 72px }
+.thinking #brow-right{ transform: translateY(-6px) rotate(6deg);  transform-origin: 135px 72px }
+.surprised #brow-left, .surprised #brow-right{ transform: translateY(-10px) }
+.sleepy #brow-left, .sleepy #brow-right{ transform: translateY(6px) opacity:.6 }
+
+/* Párpados: se “cierran” modificando altura + Y */
+.closed #lid-left, .closed #lid-right{ height: 26px; }
+.blinking #lid-left, .blinking #lid-right{
+  animation: blink .16s ease-in-out 1;
+}
+@keyframes blink {
+  0%{ height:0; y:82 }
+  40%{ height:26px; y:82 }
+  100%{ height:0; y:82 }
+}
+
+/* Saludo (mano) */
+.wave #hand{ animation: wave 1s ease-in-out 2; transform-origin: 45px 180px }
+@keyframes wave {
+  0%,100%{ transform: rotate(0deg) }
+  25%{ transform: rotate(18deg) }
+  50%{ transform: rotate(-12deg) }
+  75%{ transform: rotate(18deg) }
+}
+
+/* Tema preferido del SO */
+@media (prefers-color-scheme: light){
+  :root{ color-scheme: light }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Persona con Comportamiento</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Persona Interactiva</h1>
+      <button id="toggle-theme" class="btn" aria-label="Cambiar tema">🌗 Tema</button>
+    </header>
+
+    <section class="avatar-card" aria-label="Avatar interactivo">
+      <!-- SVG del personaje -->
+      <svg id="avatar" class="avatar" viewBox="0 0 220 260" role="img" aria-label="Persona estilizada">
+        <!-- Cabeza -->
+        <circle cx="110" cy="90" r="60" class="skin" />
+        <!-- Cuerpo -->
+        <path d="M45,170 Q110,210 175,170 L175,250 L45,250 Z" class="shirt" />
+
+        <!-- Orejas -->
+        <circle cx="45" cy="90" r="10" class="skin" />
+        <circle cx="175" cy="90" r="10" class="skin" />
+
+        <!-- Cuello -->
+        <rect x="95" y="140" width="30" height="18" rx="6" class="skin darker" />
+
+        <!-- Pelo -->
+        <path d="M50,70 Q110,20 170,70 Q150,10 110,15 Q70,10 50,70 Z" class="hair" />
+
+        <!-- Ojos (blancos) -->
+        <ellipse cx="85" cy="95" rx="16" ry="12" class="eye-white" />
+        <ellipse cx="135" cy="95" rx="16" ry="12" class="eye-white" />
+
+        <!-- Pupilas (se mueven) -->
+        <circle id="pupil-left"  cx="85" cy="95" r="5" class="pupil" />
+        <circle id="pupil-right" cx="135" cy="95" r="5" class="pupil" />
+
+        <!-- Párpados (animación) -->
+        <rect id="lid-left"  x="69"  y="82" width="32" height="26" rx="12" class="eyelid" />
+        <rect id="lid-right" x="119" y="82" width="32" height="26" rx="12" class="eyelid" />
+
+        <!-- Cejas -->
+        <rect id="brow-left"  x="70"  y="70" width="30" height="5" rx="3" class="brow" />
+        <rect id="brow-right" x="120" y="70" width="30" height="5" rx="3" class="brow" />
+
+        <!-- Boca (se ajusta por estados) -->
+        <path id="mouth" d="M85,125 Q110,140 135,125" class="mouth neutral" />
+
+        <!-- Mano para saludar -->
+        <circle id="hand" cx="45" cy="180" r="16" class="skin" />
+        <path id="arm" d="M60,170 Q55,178 50,185" class="arm" />
+      </svg>
+
+      <div id="speech" class="speech" aria-live="polite" aria-atomic="true">Hola 👋</div>
+    </section>
+
+    <section class="controls" aria-label="Controles del estado de ánimo">
+      <button class="btn state" data-state="happy">Feliz 😊</button>
+      <button class="btn state" data-state="thinking">Pensando 🤔</button>
+      <button class="btn state" data-state="surprised">Sorprendido 😮</button>
+      <button class="btn state" data-state="sleepy">Soñoliento 😴</button>
+      <button class="btn" id="wave">👋 Saludar</button>
+      <button class="btn" id="reset">Reiniciar</button>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho con HTML + CSS + JS (sin librerías)</p>
+      <p>Ronaldo Campos 2025</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
